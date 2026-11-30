@@ -29,6 +29,75 @@
     });
     results.append(fragment);
 
+    const sessionLinks = new Map();
+    const placeholders = new Map();
+    let expanded = null;
+    for (const session of full.querySelectorAll(".program-session")) {
+        const placeholder = document.createComment(session.id);
+        session.before(placeholder);
+        placeholders.set(session, placeholder);
+        session.open = false;
+    }
+    for (const link of full.querySelectorAll('a[href^="#session-"]')) {
+        const session = document.getElementById(link.hash.slice(1));
+        if (!session) continue;
+        sessionLinks.set(session, link);
+        link.setAttribute("aria-controls", session.id);
+        link.setAttribute("aria-expanded", "false");
+    }
+    full.classList.add("program-enhanced");
+
+    function clearSessionHash() {
+        const url = new URL(window.location.href);
+        if (!url.hash.startsWith("#session-")) return;
+        url.hash = "";
+        try { window.history.replaceState(null, "", url); } catch { /* Local previews may restrict history. */ }
+    }
+
+    function closeSession(clearHash = false) {
+        if (!expanded) return;
+        const { session, row } = expanded;
+        const restoreFocus = session.contains(document.activeElement);
+        expanded = null;
+        session.open = false;
+        placeholders.get(session).after(session);
+        row.remove();
+        sessionLinks.get(session).setAttribute("aria-expanded", "false");
+        if (restoreFocus) sessionLinks.get(session).focus({ preventScroll: true });
+        if (clearHash) clearSessionHash();
+    }
+
+    function fitExpandedSession() {
+        if (!expanded) return;
+        const { row, wrapper } = expanded;
+        if (wrapper.clientWidth) {
+            row.style.setProperty("--program-session-width", `${Math.max(0, wrapper.clientWidth - 24)}px`);
+        }
+    }
+    window.addEventListener("resize", fitExpandedSession);
+
+    function expandSession(session, scroll = false) {
+        if (expanded?.session !== session) {
+            closeSession();
+            const link = sessionLinks.get(session);
+            if (!link) return;
+            const row = document.createElement("tr");
+            row.className = "program-session-expansion";
+            const cell = document.createElement("td");
+            cell.colSpan = 4;
+            row.append(cell);
+            link.closest("tr").after(row);
+            cell.append(session);
+            session.open = true;
+            link.setAttribute("aria-expanded", "true");
+            const wrapper = link.closest(".program-table-wrapper");
+            expanded = { session, row, wrapper };
+            fitExpandedSession();
+            wrapper.scrollLeft = 0;
+        }
+        if (scroll) requestAnimationFrame(() => session.scrollIntoView({ block: "nearest" }));
+    }
+
     function updateUrl() {
         const url = new URL(window.location.href);
         const hasFilters = search.value || day.value || room.value;
@@ -62,6 +131,7 @@
         mode = next;
         full.hidden = mode !== "full";
         interactive.hidden = mode !== "interactive";
+        fitExpandedSession();
         for (const button of modes.querySelectorAll("[data-mode]")) {
             button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
         }
@@ -93,19 +163,38 @@
     });
     function openLinkedSession() {
         const target = document.getElementById(window.location.hash.slice(1));
-        if (!target || !full.contains(target)) return;
+        if (!target || !full.contains(target)) {
+            closeSession();
+            return;
+        }
         const wasHidden = full.hidden;
-        const session = target.closest("details");
-        if (session) session.open = true;
+        const session = target.closest(".program-session");
+        if (session) expandSession(session);
+        else closeSession();
         setMode("full");
-        if (wasHidden) target.scrollIntoView({ block: "start" });
+        if (wasHidden || session) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
     }
     window.addEventListener("hashchange", openLinkedSession);
-    window.addEventListener("popstate", readUrl);
+    window.addEventListener("popstate", () => {
+        readUrl();
+        openLinkedSession();
+    });
     full.addEventListener("click", event => {
         const link = event.target.closest('a[href^="#session-"]');
-        if (link) document.getElementById(link.hash.slice(1)).open = true;
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const session = document.getElementById(link.hash.slice(1));
+        if (!session) return;
+        event.preventDefault();
+        if (expanded?.session === session) {
+            closeSession(true);
+        } else {
+            expandSession(session, true);
+            try { window.history.pushState(null, "", link.hash); } catch { /* Expansion still works locally. */ }
+        }
     });
+    full.addEventListener("toggle", event => {
+        if (event.target === expanded?.session && !event.target.open) closeSession(true);
+    }, true);
     modes.hidden = false;
     readUrl();
     openLinkedSession();

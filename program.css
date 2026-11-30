@@ -82,6 +82,22 @@
     white-space: nowrap;
 }
 .program-session-link { display: block; text-decoration: none; }
+.program-session-link[aria-expanded="true"] {
+    outline: 2px solid var(--orange-400);
+    outline-offset: 0.35rem;
+    border-radius: 2px;
+}
+.program-session-link[aria-expanded="false"] .program-code::after { content: " +"; }
+.program-session-link[aria-expanded="true"] .program-code::after { content: " −"; }
+.program-enhanced .program-session-list { display: none; }
+.program-session-expansion > td { padding: 0.75rem; background: var(--surface); }
+.program-session-expansion .program-session {
+    width: var(--program-session-width, 100%);
+    max-width: 100%;
+    margin: 0;
+    scroll-margin-top: 6rem;
+}
+.program-session-expansion .program-talk { text-align: left; }
 .program-session-link > span { display: block; }
 .program-code { color: var(--accent-text); font-weight: 800; }
 .program-session-link > span + span { margin-top: 0.35rem; font-size: 0.85rem; line-height: 1.5; }
@@ -155,6 +171,33 @@
 .program-results:not(:empty) { display: grid; gap: 0.85rem; }
 .program-results > li { border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .program-results > li:hover { border-color: var(--orange-300); }
+
+/* Compact talk rows in timetable expansions and interactive results. */
+.program-session-expansion .program-session > summary { padding: 0.55rem 0.8rem; }
+:is(.program-session-expansion, .program-results) .program-talk,
+.program-session-expansion .program-reserve { padding: 0.65rem 0.8rem; }
+:is(.program-session-expansion, .program-results) .program-talk-meta { margin: 0; line-height: 1.45; }
+.program-session-expansion .participant-category { display: none; }
+:is(.program-session-expansion, .program-results) .program-talk h4 { margin: 0.2rem 0; font-size: 1rem; line-height: 1.4; }
+:is(.program-session-expansion, .program-results) .program-presenter { margin: 0; line-height: 1.45; }
+:is(.program-session-expansion, .program-results) .program-abstract { margin-top: 0.25rem; }
+:is(.program-session-expansion, .program-results) .program-abstract > summary { padding: 0.15rem 0; line-height: 1.45; }
+.program-results:not(:empty) { gap: 0.5rem; }
+.program-results .program-context { margin: 0 0 0.25rem !important; line-height: 1.45; }
+.program-results .program-talk-meta .participant-category { display: inline-block; margin: 0.2rem 0 0; }
+@media (min-width: 700px) {
+    :is(.program-session-expansion, .program-results) .program-talk {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr);
+        column-gap: 0.85rem;
+    }
+    :is(.program-session-expansion, .program-results) .program-talk-meta { grid-column: 1; grid-row: 1 / span 3; padding-top: 0.2rem; }
+    :is(.program-session-expansion, .program-results) .program-talk h4,
+    :is(.program-session-expansion, .program-results) .program-presenter,
+    :is(.program-session-expansion, .program-results) .program-abstract { grid-column: 2; }
+    .program-results .program-context { grid-column: 1 / -1; grid-row: 1; }
+    .program-results .program-talk-meta { grid-row: 2 / span 3; }
+}
 .program-filters:not([hidden]) { grid-template-columns: minmax(13rem, 2fr) minmax(8rem, 1fr) minmax(7rem, 1fr) auto; }
 body > footer { padding-bottom: 22rem; }
 @media (max-width: 850px) {
