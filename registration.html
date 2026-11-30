@@ -15,6 +15,8 @@
     <title>ICNAAO 2026 - Registration</title>
     <script src="theme.js"></script>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="payment-notice.css">
+    <script src="payment-notice.js" defer></script>
 </head>
 <body>
 
@@ -45,8 +47,14 @@
     <div class="container">
         <section aria-labelledby="payment-heading">
             <h2 id="payment-heading">Registration Payment</h2>
+            <div class="highlight-box">
+                <p><strong>Payment system error:</strong> A technical error may prevent payment. We apologize for the inconvenience. Payment attempts on 30 November will be recorded, and your early-bird rate will be preserved until the issue is fixed.</p>
+                <p>Already paid? Thank you—no further payment is required.</p>
+                <button class="payment-notice-reopen" type="button" data-open-payment-notice hidden>Read payment notice</button>
+            </div>
             <p>The conference payment website is now available. Use the link below to pay your ICNAAO 2026 registration fee.</p>
             <p><a class="announcement-link" href="https://pay.mathpayment.com/" target="_blank" rel="noopener noreferrer">Pay your registration fee</a></p>
+            <p>Not sure which email to use for payment login? <a href="payment-emails.html">Find your registered email (masked)</a>.</p>
         </section>
 
         <p><a href="participants.html">View registered participants</a></p>

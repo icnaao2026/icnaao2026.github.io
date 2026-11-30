@@ -1,0 +1,44 @@
+.payment-email-filters:not([hidden]) {
+    grid-template-columns: minmax(12rem, 1fr) auto;
+}
+
+.payment-email-filters label,
+.payment-email-filters input,
+.payment-email-filters button {
+    font-size: 1rem;
+}
+
+#payment-email-table {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    white-space: normal;
+    margin-top: 0;
+}
+
+#payment-email-table caption {
+    padding-block: 0.5rem;
+    color: var(--muted-color);
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+#payment-email-table th,
+#payment-email-table td {
+    overflow-wrap: anywhere;
+}
+
+#payment-email-table th:first-child { width: 48%; }
+#payment-email-table tr[hidden],
+.payment-emails-page [hidden] { display: none !important; }
+.masked-email { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+
+@media (max-width: 480px) {
+    .payment-email-filters:not([hidden]) { grid-template-columns: 1fr; }
+    #payment-email-table th,
+    #payment-email-table td { padding: 0.7rem 0.5rem; }
+}
+
+@media print {
+    .payment-email-filters { display: none !important; }
+}
