@@ -1,7 +1,7 @@
 (() => {
     "use strict";
 
-    const storageKey = "icnaao-payment-notice-2026-11-30-dismissed";
+    const storageKey = "icnaao-payment-restored-2026-12-02-dismissed";
     let dismissed = false;
     try { dismissed = localStorage.getItem(storageKey) === "yes"; } catch { /* Storage is optional. */ }
 
@@ -10,9 +10,9 @@
     dialog.setAttribute("aria-labelledby", "payment-notice-title");
     dialog.setAttribute("aria-describedby", "payment-notice-intro");
     dialog.innerHTML = `
-        <h2 id="payment-notice-title" tabindex="-1">Payment System Error</h2>
-        <p id="payment-notice-intro">A technical error may prevent you from completing your payment. We apologize for the inconvenience.</p>
-        <p><strong>Payment attempts on 30 November will be recorded, and your early-bird rate will be preserved</strong> until the issue is fixed.</p>
+        <h2 id="payment-notice-title" tabindex="-1">Payment Is Working Again</h2>
+        <p id="payment-notice-intro">The technical issue has been resolved. <strong>Please complete your registration payment as soon as possible.</strong></p>
+        <p><a class="announcement-link" href="https://pay.mathpayment.com/" target="_blank" rel="noopener noreferrer">Pay your registration fee</a></p>
         <p>Already paid? Thank you—no further payment is required.</p>
         <form method="dialog">
             <label class="payment-notice-preference"><input type="checkbox" id="payment-notice-dismiss"> <span>Don’t show this again</span></label>
