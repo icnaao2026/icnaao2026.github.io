@@ -260,6 +260,14 @@ header p strong::before {
 .header-logos img.logo-sift {
     width: 44px;
     height: 44px;
+    align-self: flex-start;
+}
+
+.header-logos img.logo-coax {
+    width: 42px;
+    height: 56px;
+    align-self: flex-start;
+    margin-left: calc(1rem - clamp(1rem, 3vw, 2.5rem));
 }
 
 /* ---------- Navigation ---------- */
@@ -684,6 +692,12 @@ footer a:hover {
     .header-logos img.logo-sift {
         width: 36px;
         height: 36px;
+    }
+
+    .header-logos img.logo-coax {
+        width: 36px;
+        height: 48px;
+        margin-left: 0.25rem;
     }
 
     table {
