@@ -15,19 +15,21 @@
     let mode = "full";
 
     const fragment = document.createDocumentFragment();
-    const talks = Array.from(full.querySelectorAll("[data-program-talk]"), original => {
+    const talks = Array.from(full.querySelectorAll("[data-program-talk], [data-program-event]"), original => {
         const row = original.cloneNode(true);
         row.removeAttribute("id");
         fragment.append(row);
         const data = original.dataset;
         return {
             row,
+            event: original.hasAttribute("data-program-event"),
             date: data.date,
             room: data.room,
             text: normalize([data.session, data.code, data.abstract, data.title, data.presenter].join(" ")),
         };
     });
     results.append(fragment);
+    const totalTalks = talks.filter(talk => !talk.event).length;
 
     const sessionLinks = new Map();
     const placeholders = new Map();
@@ -113,17 +115,22 @@
     function update() {
         const terms = normalize(search.value).split(/\s+/).filter(Boolean);
         let visible = 0;
+        let events = 0;
         for (const talk of talks) {
             const matches = terms.every(term => talk.text.includes(term))
                 && (!day.value || talk.date === day.value)
                 && (!room.value || talk.room === room.value);
             talk.row.hidden = !matches;
-            if (matches) visible++;
+            if (matches) {
+                if (talk.event) events++;
+                else visible++;
+            }
         }
-        count.textContent = visible === talks.length
-            ? `Showing all ${talks.length} talks.`
-            : `Showing ${visible} of ${talks.length} talks.`;
-        empty.hidden = visible !== 0;
+        const eventCount = events ? ` · ${events} ${events === 1 ? "event" : "events"}` : "";
+        count.textContent = (visible === totalTalks
+            ? `Showing all ${totalTalks} talks`
+            : `Showing ${visible} of ${totalTalks} talks`) + eventCount + ".";
+        empty.hidden = visible + events !== 0;
         updateUrl();
     }
 
