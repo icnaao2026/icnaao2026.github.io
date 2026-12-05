@@ -177,6 +177,7 @@ header::after {
 }
 
 .conference-brand {
+    background: #ffffff;
     display: block;
     width: 112px;
     margin: 0 auto 1rem;
