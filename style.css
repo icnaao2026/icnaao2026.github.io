@@ -176,6 +176,25 @@ header::after {
     pointer-events: none;
 }
 
+.conference-brand {
+    display: block;
+    width: 112px;
+    margin: 0 auto 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.conference-brand img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.conference-brand:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+
 header h1 {
     max-width: 920px;
     margin: 0 auto 0.6rem;
@@ -672,6 +691,11 @@ footer a:hover {
         margin-block: 0.85rem 1.5rem;
         padding: 1.35rem;
         border-radius: var(--radius);
+    }
+
+    .conference-brand {
+        width: 88px;
+        margin-bottom: 0.75rem;
     }
 
     .header-logos {
