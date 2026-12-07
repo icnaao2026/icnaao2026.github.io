@@ -83,10 +83,11 @@
             closeSession();
             const link = sessionLinks.get(session);
             if (!link) return;
+            const timetable = link.closest(".program-timetable");
             const row = document.createElement("tr");
             row.className = "program-session-expansion";
             const cell = document.createElement("td");
-            cell.colSpan = 4;
+            cell.colSpan = timetable.tHead.rows[0].cells.length;
             row.append(cell);
             link.closest("tr").after(row);
             cell.append(session);

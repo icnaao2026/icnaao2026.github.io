@@ -58,6 +58,7 @@
     text-decoration: none;
 }
 .program-table-wrapper { max-width: 100%; overflow-x: auto; }
+.program-table-wrapper + .program-table-wrapper { margin-top: 1rem; }
 .program-timetable {
     display: table;
     min-width: 42rem;
