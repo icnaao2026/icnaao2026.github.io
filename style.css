@@ -290,11 +290,33 @@ header p strong::before {
     margin-left: calc(1rem - clamp(1rem, 3vw, 2.5rem));
 }
 
-.header-logos img.logo-bki {
+.header-logos .sponsor-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-logos .logo-bankx {
+    position: relative;
+    width: 116px;
+    aspect-ratio: 4 / 1;
+    overflow: hidden;
+}
+
+.header-logos .logo-bankx img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 125%;
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, -50%);
+}
+
+.header-logos img.logo-bki,
+.header-logos img.logo-easylab {
     width: 56px;
     height: 56px;
-    align-self: flex-start;
-    margin-left: calc(1rem - clamp(1rem, 3vw, 2.5rem));
 }
 
 /* ---------- Navigation ---------- */
@@ -732,10 +754,18 @@ footer a:hover {
         margin-left: 0.25rem;
     }
 
-    .header-logos img.logo-bki {
+    .header-logos .sponsor-pair {
+        gap: 0.75rem;
+    }
+
+    .header-logos .logo-bankx {
+        width: 100px;
+    }
+
+    .header-logos img.logo-bki,
+    .header-logos img.logo-easylab {
         width: 48px;
         height: 48px;
-        margin-left: 0.25rem;
     }
 
     table {
