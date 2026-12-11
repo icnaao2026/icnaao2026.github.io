@@ -21,6 +21,11 @@ body.conference-notice-open { overflow: hidden; }
 .conference-notice h2 { margin-top: 0; font-size: 1.45rem; line-height: 1.4; }
 .conference-notice h2:focus { outline: none; }
 .conference-notice p { margin: 1rem 0; }
+.conference-notice-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+}
 .conference-notice form { margin-top: 1.5rem; }
 .conference-notice-preference { display: flex; align-items: center; gap: 0.65rem; cursor: pointer; }
 .conference-notice-preference input { width: 1.2rem; height: 1.2rem; flex-shrink: 0; accent-color: var(--primary-color); }
