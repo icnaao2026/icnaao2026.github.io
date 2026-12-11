@@ -322,6 +322,25 @@ header p strong::before {
     --logo-trim: -1px;
 }
 
+/* ---------- Venue map ---------- */
+.campus-map {
+    margin: 1.25rem 0;
+}
+
+.campus-map img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.campus-map figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted-color);
+    font-size: 0.9rem;
+}
+
 /* ---------- Navigation ---------- */
 
 nav {
