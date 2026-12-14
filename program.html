@@ -589,47 +589,30 @@ Berlin and Heidelberg, 1989.</li>
 <details class="program-session" id="session-ctr04">
     <summary><span class="program-code">CTR04</span><span class="program-session-title">Machine learning, Data science and Decision science</span><span class="program-session-meta">15:05–15:45 · Room 2</span></summary>
     <ol class="program-talk-list">
-<li id="talk-a056" class="program-talk" data-session="CTR04" data-code="ML-007" data-abstract="A056" data-date="2026-12-14" data-room="Room 2" data-presenter="Aphinan Photun" data-title="A Neurodynamic Framework for Multi-View Probability Fusion in Glaucoma Classification" data-program-talk>
+<li id="talk-a049" class="program-talk" data-session="CTR04" data-code="FP-007" data-abstract="A049" data-date="2026-12-14" data-room="Room 2" data-presenter="Tanakit Thianwan" data-title="Convergence analysis and algorithmic art in polynomiographic visualization of the Picard–P hybrid iterative method" data-program-talk>
     <p class="program-context"><span class="program-code">CTR04</span> · 14 December · Room 2</p>
-    <p class="program-talk-meta"><time datetime="2026-12-14T15:05:00+07:00">15:05</time>–15:25 · A056 · ML-007 <span class="participant-category">Contributed</span></p>
-    <h4>A Neurodynamic Framework for Multi-View Probability Fusion in Glaucoma Classification</h4>
-    <p class="program-presenter">Aphinan Photun</p>
+    <p class="program-talk-meta"><time datetime="2026-12-14T15:05:00+07:00">15:05</time>–15:25 · A049 · FP-007 <span class="participant-category">Contributed</span></p>
+    <h4>Convergence analysis and algorithmic art in polynomiographic visualization of the Picard–P hybrid iterative method</h4>
+    <p class="program-presenter">Tanakit Thianwan</p>
 <!-- ABSTRACT START -->
 <details class="program-abstract">
 <summary>Read abstract</summary>
 <div class="abstract-content mathjax-content">
-<p>In this work, we develop a multi-view deep learning model for automated glaucoma screening using fundus images. The model integrates complementary information from multiple views to capture different characteristics of the optic nerve head and retinal vasculature. However, effectively combining the probability predictions from these views requires an appropriate fusion strategy that satisfies the probability simplex constraint \(\Delta_k = {w \in \mathbb{R}^k : w_i \ge 0, , \mathbf{1}^T w = 1}\) while ensuring stable and auditable optimization. We formulate the fusion of multi-view probability predictions as a continuous-time neurodynamic optimization problem [1, 2]. View probabilities from three aligned streams—global context (EfficientNetV2-S), a brightness-localized optic nerve head crop (EfficientNetV2-S), and a Navier–Stokes vessel-inpainted crop with multiscale Frangi filtering (DenseNet161) [5, 6]—are fused to minimize the binary cross-entropy loss:
-\[
-    \min_{w \in \Delta_k} L(w) = -\frac{1}{N} \sum_{m=1}^{N} \left[ y_m \log (Pw)_m + (1 - y_m) \log(1 - (Pw)_m) \right],
-\]
-where \(P \in (0,1)^{N \times k}\) denotes out-of-fold view predictions on 11,368 training images and \(y \in \{0,1\}^N\) are the diagnostic labels. To enforce the simplex constraint, we reparameterize the weights via the softmax mapping \(w(z) = \mathrm{softmax}(z)\) and construct the gradient flow dynamical system [4]:
-\[
-    \dot{z} = -\mu \nabla_z L(w(z)) = -\mu J(w) \nabla_w L(w), \quad z(0) = 0, \quad \mu &gt; 0,
-\]
-where \(J(w) = \mathrm{diag}(w) - ww^T\) is the metric projection matrix ensuring that the induced weight trajectory \(\dot{w} = -\mu J(w)^2 \nabla_w L(w)\) evolves strictly within the relative interior of \(\Delta_k\). We prove monotonic loss dissipation \(\frac{d}{dt} L(w(z(t))) = -\mu \|\nabla_z L(w(z))\|_2^2 \le 0\) without spurious equilibria, establish strict identifiability of the interior minimizer on the zero-sum subspace \(\mathcal{H} = \{z : \mathbf{1}^T z = 0\}\), and demonstrate local exponential stability modulo translation invariance [3]. Furthermore, a second-order curvature bound certifies the insensitivity of the objective to feasible weight perturbations. Integrated via adaptive Runge–Kutta methods, the gradient flow matches direct sequential quadratic programming solvers to within \(10^{-15}\) in objective value. On an independent locked test set of 1,264 images, three-view neurodynamic fusion achieves an AUC of 96.9% with 79.0% sensitivity and 94.9% specificity. These results demonstrate the effectiveness of the proposed framework and support its theoretical stability properties.</p>
-<div class="abstract-keywords"><p> <strong>Keywords:</strong> Neurodynamic systems; Gradient-based optimization; Constrained optimization; Probability fusion; Stability analysis; Glaucoma classification.</p></div>
+<p>We present the Picard–P hybrid iterative method (PPHM), a new fixed-point iteration scheme that combines the structures of the classical Picard and P iterations. A rigorous convergence analysis is provided, along with a stability theorem for the method. Numerical experiments are conducted to compare its performance with established iterative processes, showing that PPHM achieves a faster rate of convergence than both Noor and P iterations in the sense of Berinde (Iterative Approximation of Fixed Points, Efemeride, Baia Mare, 2002).
+In addition to theoretical analysis, we apply PPHM to produce polynomiographic visualizations, algorithmically generated images depicting the basins of attraction for polynomial roots. These images reveal intricate and aesthetically compelling geometric structures, demonstrating the artistic potential inherent in mathematical computation.
+This work underscores the dual nature of iterative methods: as precise analytical tools for solving mathematical problems and as creative instruments capable of generating rich, visually engaging algorithmic art. It thereby contributes to the interdisciplinary exchange between mathematics and the arts.</p>
+<div class="abstract-keywords"><p> <strong>Keywords:</strong> Picard–P hybrid iterative method; convergence analysis; stability; polynomiography;  algorithmic art.</p></div>
 <h5>References</h5>
 <ol class="abstract-references">
-<li>J.&nbsp;J.&nbsp;Hopfield and D.&nbsp;W.&nbsp;Tank,
-“Neural” computation of decisions in optimization problems,
-<em>Biological Cybernetics</em> <strong>52</strong>(3) (1985), 141–152.</li>
-<li>U.&nbsp;Helmke and J.&nbsp;B.&nbsp;Moore,
-<em>Optimization and Dynamical Systems</em>,
-Springer-Verlag, London, 1994.</li>
-<li>H.&nbsp;K.&nbsp;Khalil,
-<em>Nonlinear Systems</em>,
-3rd ed., Prentice Hall, Upper Saddle River, NJ, 2002.</li>
-<li>J.&nbsp;Kivinen and M.&nbsp;K.&nbsp;Warmuth,
-Exponentiated gradient versus gradient descent for linear predictors,
-<em>Information and Computation</em> <strong>132</strong>(1) (1997), 1–63.</li>
-<li>A.&nbsp;F.&nbsp;Frangi, W.&nbsp;J.&nbsp;Niessen, K.&nbsp;L.&nbsp;Vincken, and M.&nbsp;A.&nbsp;Viergever,
-Multiscale vessel enhancement filtering,
-in: <em>Medical Image Computing and Computer-Assisted Intervention – MICCAI&#x27;98</em>,
-Lecture Notes in Computer Science, vol.&nbsp;1496, Springer, Berlin, Heidelberg, 1998, pp.&nbsp;130–137.</li>
-<li>M.&nbsp;Bertalmío, A.&nbsp;L.&nbsp;Bertozzi, and G.&nbsp;Sapiro,
-Navier–Stokes, fluid dynamics, and image and video inpainting,
-in: <em>Proceedings of the 2001 IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR 2001)</em>,
-vol.&nbsp;1, IEEE, 2001, pp.&nbsp;I-355–I-362.</li>
+<li>V.&nbsp;Berinde,
+<em>Iterative approximation of fixed points</em>,
+Springer, Berlin, 2007.</li>
+<li>B.&nbsp;Kalantari,
+Polynomiography and applications in art, education and science,
+<em>Comput. Graph.</em> <strong>28(3)</strong> (2004), 417–430.</li>
+<li>P.&nbsp;Sainuan,
+Rate of convergence of P-iteration and S-iteration for continuous functions on closed intervals,
+<em>Thai J. Math.</em> <strong>13(2)</strong> (2015), 449–457.</li>
 </ol>
 </div>
 </details>
@@ -2234,30 +2217,47 @@ A vicinal mapping on geodesic spaces,
 </details>
 <!-- ABSTRACT END -->
 </li>
-<li id="talk-a049" class="program-talk" data-session="CTR18" data-code="FP-007" data-abstract="A049" data-date="2026-12-16" data-room="Room 1" data-presenter="Tanakit Thianwan" data-title="Convergence analysis and algorithmic art in polynomiographic visualization of the Picard–P hybrid iterative method" data-program-talk>
+<li id="talk-a056" class="program-talk" data-session="CTR18" data-code="ML-007" data-abstract="A056" data-date="2026-12-16" data-room="Room 1" data-presenter="Aphinan Photun" data-title="A Neurodynamic Framework for Multi-View Probability Fusion in Glaucoma Classification" data-program-talk>
     <p class="program-context"><span class="program-code">CTR18</span> · 16 December · Room 1</p>
-    <p class="program-talk-meta"><time datetime="2026-12-16T11:35:00+07:00">11:35</time>–11:55 · A049 · FP-007 <span class="participant-category">Contributed</span></p>
-    <h4>Convergence analysis and algorithmic art in polynomiographic visualization of the Picard–P hybrid iterative method</h4>
-    <p class="program-presenter">Tanakit Thianwan</p>
+    <p class="program-talk-meta"><time datetime="2026-12-16T11:35:00+07:00">11:35</time>–11:55 · A056 · ML-007 <span class="participant-category">Contributed</span></p>
+    <h4>A Neurodynamic Framework for Multi-View Probability Fusion in Glaucoma Classification</h4>
+    <p class="program-presenter">Aphinan Photun</p>
 <!-- ABSTRACT START -->
 <details class="program-abstract">
 <summary>Read abstract</summary>
 <div class="abstract-content mathjax-content">
-<p>We present the Picard–P hybrid iterative method (PPHM), a new fixed-point iteration scheme that combines the structures of the classical Picard and P iterations. A rigorous convergence analysis is provided, along with a stability theorem for the method. Numerical experiments are conducted to compare its performance with established iterative processes, showing that PPHM achieves a faster rate of convergence than both Noor and P iterations in the sense of Berinde (Iterative Approximation of Fixed Points, Efemeride, Baia Mare, 2002).
-In addition to theoretical analysis, we apply PPHM to produce polynomiographic visualizations, algorithmically generated images depicting the basins of attraction for polynomial roots. These images reveal intricate and aesthetically compelling geometric structures, demonstrating the artistic potential inherent in mathematical computation.
-This work underscores the dual nature of iterative methods: as precise analytical tools for solving mathematical problems and as creative instruments capable of generating rich, visually engaging algorithmic art. It thereby contributes to the interdisciplinary exchange between mathematics and the arts.</p>
-<div class="abstract-keywords"><p> <strong>Keywords:</strong> Picard–P hybrid iterative method; convergence analysis; stability; polynomiography;  algorithmic art.</p></div>
+<p>In this work, we develop a multi-view deep learning model for automated glaucoma screening using fundus images. The model integrates complementary information from multiple views to capture different characteristics of the optic nerve head and retinal vasculature. However, effectively combining the probability predictions from these views requires an appropriate fusion strategy that satisfies the probability simplex constraint \(\Delta_k = {w \in \mathbb{R}^k : w_i \ge 0, , \mathbf{1}^T w = 1}\) while ensuring stable and auditable optimization. We formulate the fusion of multi-view probability predictions as a continuous-time neurodynamic optimization problem [1, 2]. View probabilities from three aligned streams—global context (EfficientNetV2-S), a brightness-localized optic nerve head crop (EfficientNetV2-S), and a Navier–Stokes vessel-inpainted crop with multiscale Frangi filtering (DenseNet161) [5, 6]—are fused to minimize the binary cross-entropy loss:
+\[
+    \min_{w \in \Delta_k} L(w) = -\frac{1}{N} \sum_{m=1}^{N} \left[ y_m \log (Pw)_m + (1 - y_m) \log(1 - (Pw)_m) \right],
+\]
+where \(P \in (0,1)^{N \times k}\) denotes out-of-fold view predictions on 11,368 training images and \(y \in \{0,1\}^N\) are the diagnostic labels. To enforce the simplex constraint, we reparameterize the weights via the softmax mapping \(w(z) = \mathrm{softmax}(z)\) and construct the gradient flow dynamical system [4]:
+\[
+    \dot{z} = -\mu \nabla_z L(w(z)) = -\mu J(w) \nabla_w L(w), \quad z(0) = 0, \quad \mu &gt; 0,
+\]
+where \(J(w) = \mathrm{diag}(w) - ww^T\) is the metric projection matrix ensuring that the induced weight trajectory \(\dot{w} = -\mu J(w)^2 \nabla_w L(w)\) evolves strictly within the relative interior of \(\Delta_k\). We prove monotonic loss dissipation \(\frac{d}{dt} L(w(z(t))) = -\mu \|\nabla_z L(w(z))\|_2^2 \le 0\) without spurious equilibria, establish strict identifiability of the interior minimizer on the zero-sum subspace \(\mathcal{H} = \{z : \mathbf{1}^T z = 0\}\), and demonstrate local exponential stability modulo translation invariance [3]. Furthermore, a second-order curvature bound certifies the insensitivity of the objective to feasible weight perturbations. Integrated via adaptive Runge–Kutta methods, the gradient flow matches direct sequential quadratic programming solvers to within \(10^{-15}\) in objective value. On an independent locked test set of 1,264 images, three-view neurodynamic fusion achieves an AUC of 96.9% with 79.0% sensitivity and 94.9% specificity. These results demonstrate the effectiveness of the proposed framework and support its theoretical stability properties.</p>
+<div class="abstract-keywords"><p> <strong>Keywords:</strong> Neurodynamic systems; Gradient-based optimization; Constrained optimization; Probability fusion; Stability analysis; Glaucoma classification.</p></div>
 <h5>References</h5>
 <ol class="abstract-references">
-<li>V.&nbsp;Berinde,
-<em>Iterative approximation of fixed points</em>,
-Springer, Berlin, 2007.</li>
-<li>B.&nbsp;Kalantari,
-Polynomiography and applications in art, education and science,
-<em>Comput. Graph.</em> <strong>28(3)</strong> (2004), 417–430.</li>
-<li>P.&nbsp;Sainuan,
-Rate of convergence of P-iteration and S-iteration for continuous functions on closed intervals,
-<em>Thai J. Math.</em> <strong>13(2)</strong> (2015), 449–457.</li>
+<li>J.&nbsp;J.&nbsp;Hopfield and D.&nbsp;W.&nbsp;Tank,
+“Neural” computation of decisions in optimization problems,
+<em>Biological Cybernetics</em> <strong>52</strong>(3) (1985), 141–152.</li>
+<li>U.&nbsp;Helmke and J.&nbsp;B.&nbsp;Moore,
+<em>Optimization and Dynamical Systems</em>,
+Springer-Verlag, London, 1994.</li>
+<li>H.&nbsp;K.&nbsp;Khalil,
+<em>Nonlinear Systems</em>,
+3rd ed., Prentice Hall, Upper Saddle River, NJ, 2002.</li>
+<li>J.&nbsp;Kivinen and M.&nbsp;K.&nbsp;Warmuth,
+Exponentiated gradient versus gradient descent for linear predictors,
+<em>Information and Computation</em> <strong>132</strong>(1) (1997), 1–63.</li>
+<li>A.&nbsp;F.&nbsp;Frangi, W.&nbsp;J.&nbsp;Niessen, K.&nbsp;L.&nbsp;Vincken, and M.&nbsp;A.&nbsp;Viergever,
+Multiscale vessel enhancement filtering,
+in: <em>Medical Image Computing and Computer-Assisted Intervention – MICCAI&#x27;98</em>,
+Lecture Notes in Computer Science, vol.&nbsp;1496, Springer, Berlin, Heidelberg, 1998, pp.&nbsp;130–137.</li>
+<li>M.&nbsp;Bertalmío, A.&nbsp;L.&nbsp;Bertozzi, and G.&nbsp;Sapiro,
+Navier–Stokes, fluid dynamics, and image and video inpainting,
+in: <em>Proceedings of the 2001 IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR 2001)</em>,
+vol.&nbsp;1, IEEE, 2001, pp.&nbsp;I-355–I-362.</li>
 </ol>
 </div>
 </details>
